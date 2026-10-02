@@ -425,6 +425,178 @@
             opacity: 1;
         }
 
+        .reel-showcase {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .reel-phone {
+            position: relative;
+            width: min(100%, 320px);
+            margin: 0 auto;
+            padding: 12px;
+            border-radius: 34px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.08);
+        }
+
+        .reel-phone::before {
+            content: '';
+            position: absolute;
+            inset: 8px 12px auto 12px;
+            height: 22px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2;
+        }
+
+        .reel-player {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            aspect-ratio: 9 / 16;
+            background: #0e0e0e;
+        }
+
+        .reel-player iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .reel-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .reel-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 0.5rem 0.85rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .container {
+                max-width: 100%;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            section {
+                padding-top: 5rem !important;
+                padding-bottom: 5rem !important;
+            }
+
+            .section-title {
+                font-size: clamp(2.2rem, 11vw, 3.4rem);
+            }
+
+            .btn-orange,
+            .btn-outline,
+            .btn-blue,
+            .btn-dark {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .reel-showcase {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .reel-phone {
+                width: min(100%, 290px);
+            }
+
+            .reel-copy {
+                text-align: center;
+                align-items: center;
+            }
+
+            .reel-copy h3 {
+                font-size: clamp(2.3rem, 10vw, 3.2rem);
+            }
+
+            .plan-card,
+            .service-card,
+            .pt-card,
+            .contact-card {
+                padding: 1.2rem 1rem;
+            }
+
+            .plan-card .check-item,
+            .check-item {
+                font-size: 0.8rem;
+            }
+
+            .whatsapp-float {
+                position: fixed;
+                bottom: 1rem;
+                left: 1rem;
+                right: 1rem;
+                width: calc(100vw - 2rem);
+                min-width: auto;
+                height: 56px;
+                padding: 0.9rem 1.25rem;
+                background: rgba(255, 255, 255, 0.96);
+                color: #000;
+                border-radius: 9999px;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.75rem;
+                text-decoration: none;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                transition: all 0.3s ease;
+                z-index: 9999;
+            }
+
+            .whatsapp-float i {
+                width: 28px;
+                height: 28px;
+                font-size: 0.95rem;
+            }
+
+            .fixed.bottom-6.left-6 {
+                left: 1rem;
+                right: 1rem;
+                bottom: 6.8rem;
+                justify-content: center;
+                padding: 1rem 1.5rem;
+                width: calc(100vw - 2rem);
+                max-width: none;
+                border-radius: 9999px;
+                box-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+            }
+
+            .fixed.bottom-6.left-6 span {
+                font-size: 0.8rem;
+            }
+        }
+
         /* ===== SERVICE CARDS ===== */
         .service-card {
             background: #111;
@@ -497,36 +669,43 @@
             position: fixed;
             bottom: 2rem;
             right: 2rem;
-            width: 60px;
-            height: 60px;
-            background: #25d366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            padding: 0.8rem 1.15rem;
+            min-width: 180px;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #000;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 9999px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float i {
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
+            background: #25d366;
             color: #fff;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
-            z-index: 9999;
-            transition: all 0.3s;
-            animation: pulse-wa 2s infinite;
+            font-size: 1rem;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.32);
         }
 
         .whatsapp-float:hover {
-            transform: scale(1.15);
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.7);
-        }
-
-        @keyframes pulse-wa {
-
-            0%,
-            100% {
-                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
-            }
-
-            50% {
-                box-shadow: 0 4px 40px rgba(37, 211, 102, 0.8);
-            }
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34);
         }
 
         /* ===== SCROLL ANIMATIONS ===== */
@@ -652,11 +831,7 @@
 
 <body class="bg-vb-dark text-white font-barlow">
 
-    <!-- ===== FLOATING WHATSAPP ===== -->
-    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20información%20sobre%20los%20planes%20de%20Vibra%20Athletic%20Center"
-        target="_blank" class="whatsapp-float" aria-label="WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+   
 
     <!-- ===== NAV ===== -->
     <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300"
@@ -847,58 +1022,85 @@
             <span class="hyrox-strip-item"><i class="fas fa-trophy"></i> Matrícula Gratis</span>
         </div>
     </div>
+    <!-- ===== AGENDA ===== -->
+    <section id="agenda" class="py-24 bg-vb-dark-2">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10 fade-in">
+                <p class="section-label mb-2">Reserva tu cupo</p>
+                <h2 class="section-title">
+                    <span class="text-vb-orange">AGENDA</span> TU CLASE
+                </h2>
+                <p class="text-gray-400 text-base mt-3 max-w-xl mx-auto">
+                    Revisa los horarios disponibles y reserva tu clase en línea en pocos pasos.
+                </p>
+            </div>
 
+            <div class="max-w-2xl mx-auto fade-in">
+                <div class="bg-vb-dark-3 rounded-2xl border border-white/10 p-8 md:p-10 text-center shadow-[0_0_50px_rgba(0,0,0,0.4)]">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-white/10 flex items-center justify-center">
+                        <i class="far fa-calendar-check text-vb-orange text-3xl"></i>
+                    </div>
+                    <h3 class="font-bebas text-4xl tracking-wide mb-3">RESERVA EN LÍNEA</h3>
+                    <p class="text-gray-400 text-sm mb-8">
+                        Elige tu clase, día y horario desde nuestra agenda oficial.
+                    </p>
+                    <a href="https://agendapro.com/site/cl/vibraathleticcenter/503435" target="_blank" rel="noopener"
+                        class="btn-orange w-full sm:w-auto justify-center text-base">
+                        <i class="far fa-calendar-alt"></i>Ir a la Agenda
+                    </a>
+                    <p class="text-gray-600 text-xs mt-5">Se abrirá en una nueva pestaña (AgendaPro)</p>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- ===== WHY VIBRA ===== -->
     <section class="py-24 bg-vb-dark-2">
         <div class="container mx-auto px-4">
             <div class="text-center mb-14 fade-in">
-                <p class="section-label mb-2">¿Por qué elegirnos?</p>
+                <p class="section-label mb-2">Información General</p>
                 <h2 class="section-title">
-                    ENTRENA EN UN <span class="text-vb-orange">NIVEL DIFERENTE</span>
+                    TU RENDIMIENTO, <span class="text-vb-orange">CON CONTROL REAL</span>
                 </h2>
                 <p class="text-gray-400 mt-4 max-w-xl mx-auto">
-                    Somos el único centro oficial de Hyrox en San Bernardo, con equipamiento de competición y entrenadores
-                    certificados.
+                    Entrena con datos reales, mejora tu rendimiento y vive una experiencia más segura y personalizada en cada clase.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="service-card fade-in">
                     <div class="service-icon" style="background: rgba(255, 255, 255,0.1);">
-                        <i class="fas fa-certificate text-vb-orange"></i>
+                        <i class="fas fa-heart-pulse text-vb-orange"></i>
                     </div>
-                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Centro Hyrox Oficial</h3>
+                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Datos reales</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">
-                        Único centro certificado por Hyrox en San Bernardo. Equipamiento y metodología de competición
-                        mundial.
+                        Monitoreo cardíaco en vivo para entrenar con precisión y entender tu esfuerzo real.
                     </p>
                 </div>
                 <div class="service-card fade-in" style="transition-delay: 0.1s;">
                     <div class="service-icon" style="background: rgba(214, 211, 206,0.1);">
-                        <i class="fas fa-users text-vb-blue"></i>
+                        <i class="fas fa-chart-line text-vb-blue"></i>
                     </div>
-                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Comunidad Activa</h3>
+                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Mejora tu rendimiento</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">
-                        Un equipo unido que se motiva mutuamente. Ambiente inclusivo para todos los niveles.
+                        Entrena inteligente, entrena mejor y avanza con una guía más efectiva en cada sesión.
                     </p>
                 </div>
                 <div class="service-card fade-in" style="transition-delay: 0.2s;">
                     <div class="service-icon" style="background: rgba(255, 255, 255,0.1);">
-                        <i class="fas fa-user-shield text-vb-orange"></i>
+                        <i class="fas fa-shield-heart text-vb-orange"></i>
                     </div>
-                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Profes Certificados</h3>
+                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Más seguridad</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">
-                        Entrenadores con certificación internacional, siempre presentes para guiarte y corregir tu
-                        técnica.
+                        Cuidamos tu proceso en cada clase para que entrenes con confianza y control.
                     </p>
                 </div>
                 <div class="service-card fade-in" style="transition-delay: 0.3s;">
                     <div class="service-icon" style="background: rgba(214, 211, 206,0.1);">
-                        <i class="fas fa-clock text-vb-blue"></i>
+                        <i class="fas fa-user-check text-vb-blue"></i>
                     </div>
-                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Horarios Amplios</h3>
+                    <h3 class="font-bebas text-2xl tracking-wide mb-2">Atención real</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">
-                        Desde las 7AM hasta las 22:00. Clases mañana y tarde para adaptarse a tu rutina.
+                        Clases grupales con cupos limitados para recibir apoyo, seguimiento y foco real.
                     </p>
                 </div>
             </div>
@@ -1062,6 +1264,31 @@
                 </p>
             </div>
 
+            <div class="reel-showcase fade-in mb-12">
+                <div class="reel-phone">
+                    <div class="reel-player">
+                        <iframe
+                            src="https://player.vimeo.com/video/1232366460?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;loop=1&amp;title=0&amp;byline=0&amp;portrait=0"
+                            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            title="instalaciones vibra reel">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="reel-copy">
+                    <span class="reel-pill"><i class="fas fa-video"></i> Instalaciones</span>
+                    <h3 class="font-bebas text-5xl tracking-wide leading-none">VIBRA, <span class="text-vb-orange">UN ESPACIO HECHO PARA RENDIR</span></h3>
+                    <p class="text-gray-300 text-lg leading-relaxed font-light">
+                        Equipamiento premium, ambiente pensado para entrenar con foco y comodidad, y una experiencia que se siente moderna desde el primer minuto.
+                    </p>
+                    <ul class="space-y-3 text-left text-sm text-gray-200 max-w-md">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-vb-orange"></i> Sala principal con equipamiento de alto rendimiento</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-vb-orange"></i> Espacios limpios, modernos y pensados para tu comodidad</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-vb-orange"></i> Atención real y ambiente de comunidad con cupos limitados</li>
+                    </ul>
+                </div>
+            </div>
+
             <!-- Gallery -->
             <div id="gallery" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10 fade-in">
                 <!-- ROW 1 -->
@@ -1098,7 +1325,7 @@
                     <div class="gallery-overlay">
                         <i class="fas fa-search-plus text-white text-2xl"></i>
                     </div>
-
+                </a>
             </div>
 
             <!-- VIDEO SALA Y BAÑOS SIDE BY SIDE DESKTOP -->
@@ -1212,106 +1439,11 @@
         </div>
     </section>
 
-    <!-- ===== AGENDA ===== -->
-    <section id="agenda" class="py-24 bg-vb-dark-2">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-10 fade-in">
-                <p class="section-label mb-2">Reserva tu cupo</p>
-                <h2 class="section-title">
-                    <span class="text-vb-orange">AGENDA</span> TU CLASE
-                </h2>
-                <p class="text-gray-400 text-base mt-3 max-w-xl mx-auto">
-                    Revisa los horarios disponibles y reserva tu clase en línea en pocos pasos.
-                </p>
-            </div>
 
-            <div class="max-w-2xl mx-auto fade-in">
-                <div class="bg-vb-dark-3 rounded-2xl border border-white/10 p-8 md:p-10 text-center shadow-[0_0_50px_rgba(0,0,0,0.4)]">
-                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-white/10 flex items-center justify-center">
-                        <i class="far fa-calendar-check text-vb-orange text-3xl"></i>
-                    </div>
-                    <h3 class="font-bebas text-4xl tracking-wide mb-3">RESERVA EN LÍNEA</h3>
-                    <p class="text-gray-400 text-sm mb-8">
-                        Elige tu clase, día y horario desde nuestra agenda oficial.
-                    </p>
-                    <a href="https://agendapro.com/site/cl/vibraathleticcenter/503435" target="_blank" rel="noopener"
-                        class="btn-orange w-full sm:w-auto justify-center text-base">
-                        <i class="far fa-calendar-alt"></i>Ir a la Agenda
-                    </a>
-                    <p class="text-gray-600 text-xs mt-5">Se abrirá en una nueva pestaña (AgendaPro)</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ===== PROMOCIONES ===== -->
-    <section id="promociones" class="py-24 bg-vb-dark-2 relative overflow-hidden">
-        <!-- Decoraciones -->
-        <div class="absolute top-0 right-0 w-96 h-96 bg-vb-orange/10 rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-vb-blue/10 rounded-full blur-[120px] pointer-events-none"></div>
-
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="text-center mb-16 fade-in">
-                <p class="section-label mb-2">Ofertas exclusivas</p>
-                <h2 class="section-title">
-                    NUESTRAS <span class="text-vb-orange">PROMOCIONES</span>
-                </h2>
-                <p class="text-gray-400 mt-3 max-w-xl mx-auto">
-                    Aprovecha nuestros beneficios especiales y asegúrate de elegir el plan que mejor se adapte a ti.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                
-                <!-- Promo 1: Nuevo Plan -->
-                <div class="bg-vb-dark-3 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.4)] border border-white/5 flex flex-col group fade-in hover:-translate-y-2 transition-all duration-300">
-                    <div class="relative overflow-hidden">
-                        <img src="multimedia/imagenes/informacion/nuevoplan.jpeg" alt="Nuevos Planes Vibra" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-vb-dark-3 via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 text-center mt-auto relative z-10">
-                        <h4 class="font-bebas text-2xl tracking-wide mb-4">Nuevos Planes</h4>
-                        <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20la%20promoción%20de%20nuevos%20planes%20en%20Vibra"
-                           target="_blank" class="btn-orange w-full justify-center">
-                            <i class="fab fa-whatsapp text-lg"></i> Consultar
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Promo 2: E. Personalizado -->
-                <div class="bg-vb-dark-3 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(255, 255, 255,0.15)] border border-vb-orange/20 flex flex-col group fade-in hover:-translate-y-2 transition-all duration-300 relative" style="transition-delay: 0.1s;">
-                    <div class="absolute top-4 right-4 bg-vb-orange text-black font-bold font-bcond px-3 py-1 rounded-full text-xs z-20 shadow-lg uppercase tracking-wider">Premium</div>
-                    <div class="relative overflow-hidden">
-                        <img src="multimedia/imagenes/informacion/entrenamientopersonalizado.jpeg" alt="Entrenamiento Personalizado Vibra" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-vb-dark-3 via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 text-center mt-auto relative z-10">
-                        <h4 class="font-bebas text-2xl tracking-wide mb-4 text-vb-orange">E. Personalizado</h4>
-                        <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20la%20promoción%20de%20entrenamiento%20personalizado%20en%20Vibra"
-                           target="_blank" class="btn-orange w-full justify-center !bg-transparent !border-vb-orange !text-vb-orange hover:!bg-vb-orange hover:!text-black">
-                            <i class="fab fa-whatsapp text-lg"></i> Consultar
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Promo 3: Valores -->
-                <div class="bg-vb-dark-3 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.4)] border border-white/5 flex flex-col group fade-in hover:-translate-y-2 transition-all duration-300" style="transition-delay: 0.2s;">
-                    <div class="relative overflow-hidden">
-                        <img src="multimedia/imagenes/informacion/valores.jpeg" alt="Valores Vibra" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-vb-dark-3 via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 text-center mt-auto relative z-10">
-                        <h4 class="font-bebas text-2xl tracking-wide mb-4">Nuestros Valores</h4>
-                        <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20los%20valores%20y%20precios%20en%20Vibra"
-                           target="_blank" class="btn-orange w-full justify-center">
-                            <i class="fab fa-whatsapp text-lg"></i> Consultar
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
+    <style>
+        #promociones { display: none !important; }
+    </style>
 
     <!-- ===== PLANES ===== -->
     <section id="planes" class="py-24 bg-vb-dark">
@@ -1331,121 +1463,104 @@
                 — PLANES GRUPALES —
             </h3>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto mb-10">
-
-                <!-- Plan 2x semana -->
+            <div class="grid md:grid-cols-2 xl:grid-cols-5 gap-5 max-w-7xl mx-auto mb-10">
                 <div class="plan-card orange fade-in">
                     <div class="text-center mb-5">
-                        <div class="service-icon mx-auto mb-3"
-                            style="background:rgba(255, 255, 255,0.1); width:52px; height:52px;">
-                            <i class="fas fa-calendar-week text-vb-orange" style="font-size:1.3rem;"></i>
-                        </div>
-                        <h4 class="font-bebas text-2xl tracking-wide">2x Semana</h4>
-                        <p class="text-gray-400 text-xs mt-1">8 clases mensuales</p>
-                        <div class="price-amount mt-3">$25.000</div>
-                        <p class="text-gray-500 text-xs">/mes</p>
-                    </div>
-                    <div class="space-y-1 mb-6">
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> 8 clases al mes</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Hyrox / CrossFit / Funcional / GAP
-                        </div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Valor clase diaria $5.000</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Matrícula gratis*</div>
-                    </div>
-                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20el%20plan%202x%20semana%20de%20Vibra"
-                        target="_blank" class="btn-orange w-full justify-center text-sm">
-                        Contratar Plan
-                    </a>
-                </div>
-
-                <!-- Plan 12 clases -->
-                <div class="plan-card orange popular fade-in" style="transition-delay:0.1s;">
-                    <div class="plan-badge">POPULAR</div>
-                    <div class="text-center mb-5">
-                        <div class="service-icon mx-auto mb-3"
-                            style="background:rgba(255, 255, 255,0.1); width:52px; height:52px;">
+                        <div class="service-icon mx-auto mb-3" style="background:rgba(255, 255, 255,0.1); width:52px; height:52px;">
                             <i class="fas fa-calendar-alt text-vb-orange" style="font-size:1.3rem;"></i>
                         </div>
-                        <h4 class="font-bebas text-2xl tracking-wide">Mensual 12 Clases</h4>
-                        <p class="text-gray-400 text-xs mt-1">3 veces por semana</p>
+                        <h4 class="font-bebas text-2xl tracking-wide">Plan Vibra</h4>
+                        <p class="text-gray-400 text-xs mt-1">12 clases</p>
                         <div class="price-amount mt-3">$35.000</div>
                         <p class="text-gray-500 text-xs">/mes</p>
                     </div>
                     <div class="space-y-1 mb-6">
                         <div class="check-item"><i class="fas fa-check text-xs"></i> 12 clases al mes</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Hyrox / CrossFit / Funcional / GAP
-                        </div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Sin permanencia</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Matrícula gratis*</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Acceso a clases de grupo</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Ideal para empezar</div>
                     </div>
-                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20el%20plan%20mensual%2012%20clases%20de%20Vibra"
-                        target="_blank" class="btn-orange w-full justify-center text-sm">
-                        Contratar Plan
-                    </a>
+                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20el%20Plan%20Vibra%20de%20Vibra" target="_blank" class="btn-orange w-full justify-center text-sm">Contratar Plan</a>
                 </div>
 
-                <!-- Plan Full -->
-                <div class="plan-card blue fade-in" style="transition-delay:0.2s;">
+                <div class="plan-card orange fade-in" style="transition-delay:0.1s;">
                     <div class="text-center mb-5">
-                        <div class="service-icon mx-auto mb-3"
-                            style="background:rgba(214, 211, 206,0.1); width:52px; height:52px;">
-                            <i class="fas fa-infinity text-vb-blue" style="font-size:1.3rem;"></i>
+                        <div class="service-icon mx-auto mb-3" style="background:rgba(255, 255, 255,0.1); width:52px; height:52px;">
+                            <i class="fas fa-infinity text-vb-orange" style="font-size:1.3rem;"></i>
                         </div>
-                        <h4 class="font-bebas text-2xl tracking-wide">Mensual Full</h4>
+                        <h4 class="font-bebas text-2xl tracking-wide">Plan Full</h4>
                         <p class="text-gray-400 text-xs mt-1">Clases ilimitadas</p>
-                        <div class="price-amount blue-price mt-3">$45.000</div>
+                        <div class="price-amount mt-3">$45.000</div>
                         <p class="text-gray-500 text-xs">/mes</p>
                     </div>
                     <div class="space-y-1 mb-6">
-                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Clases ilimitadas</div>
-                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Acceso a todas las
-                            disciplinas</div>
-                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Sin restricciones de
-                            horario</div>
-                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Matrícula gratis*</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Clases ilimitadas</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Todo el programa</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Ideal para uso frecuente</div>
                     </div>
-                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20el%20plan%20Full%20de%20Vibra"
-                        target="_blank" class="btn-blue w-full justify-center text-sm">
-                        Contratar Plan
-                    </a>
+                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20el%20Plan%20Full%20de%20Vibra" target="_blank" class="btn-orange w-full justify-center text-sm">Contratar Plan</a>
                 </div>
 
-                <!-- Plan Full Suscripción -->
-                <div class="plan-card blue fade-in" style="transition-delay:0.3s;">
+                <div class="plan-card blue fade-in" style="transition-delay:0.2s;">
                     <div class="plan-badge blue-badge">MEJOR VALOR</div>
                     <div class="text-center mb-5">
-                        <div class="service-icon mx-auto mb-3"
-                            style="background:rgba(214, 211, 206,0.1); width:52px; height:52px;">
+                        <div class="service-icon mx-auto mb-3" style="background:rgba(214, 211, 206,0.1); width:52px; height:52px;">
                             <i class="fas fa-sync-alt text-vb-blue" style="font-size:1.3rem;"></i>
                         </div>
                         <h4 class="font-bebas text-2xl tracking-wide">Full Suscripción</h4>
-                        <p class="text-gray-400 text-xs mt-1">Pago automático mensual</p>
+                        <p class="text-gray-400 text-xs mt-1">Pago mensual automático</p>
                         <div class="price-amount blue-price mt-3">$39.990</div>
                         <p class="text-gray-500 text-xs">/mes</p>
                     </div>
                     <div class="space-y-1 mb-6">
                         <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Clases ilimitadas</div>
-                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Precio especial
-                            suscripción</div>
-                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Renovación automática
-                        </div>
-                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Matrícula gratis*</div>
+                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Pago mensual automático</div>
+                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Flexibilidad y ahorro</div>
                     </div>
-                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20el%20plan%20Full%20Suscripción%20de%20Vibra"
-                        target="_blank" class="btn-blue w-full justify-center text-sm">
-                        Contratar Plan
-                    </a>
+                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20el%20Full%20Suscripción%20de%20Vibra" target="_blank" class="btn-blue w-full justify-center text-sm">Contratar Plan</a>
+                </div>
+
+                <div class="plan-card orange fade-in" style="transition-delay:0.3s;">
+                    <div class="text-center mb-5">
+                        <div class="service-icon mx-auto mb-3" style="background:rgba(255, 255, 255,0.1); width:52px; height:52px;">
+                            <i class="fas fa-medal text-vb-orange" style="font-size:1.3rem;"></i>
+                        </div>
+                        <h4 class="font-bebas text-2xl tracking-wide">Trimestral Vibra</h4>
+                        <p class="text-gray-400 text-xs mt-1">36 clases</p>
+                        <div class="price-amount mt-3">$96.000</div>
+                        <p class="text-gray-500 text-xs">/3 meses</p>
+                    </div>
+                    <div class="space-y-1 mb-6">
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> 36 clases en 3 meses</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Mejor opción para constancia</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Ahorra más</div>
+                    </div>
+                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20el%20Plan%20Trimestral%20Vibra%20de%20Vibra" target="_blank" class="btn-orange w-full justify-center text-sm">Contratar Plan</a>
+                </div>
+
+                <div class="plan-card blue fade-in" style="transition-delay:0.4s;">
+                    <div class="text-center mb-5">
+                        <div class="service-icon mx-auto mb-3" style="background:rgba(214, 211, 206,0.1); width:52px; height:52px;">
+                            <i class="fas fa-trophy text-vb-blue" style="font-size:1.3rem;"></i>
+                        </div>
+                        <h4 class="font-bebas text-2xl tracking-wide">Trimestral Full</h4>
+                        <p class="text-gray-400 text-xs mt-1">Clases ilimitadas por 3 meses</p>
+                        <div class="price-amount blue-price mt-3">$126.000</div>
+                        <p class="text-gray-500 text-xs">/3 meses</p>
+                    </div>
+                    <div class="space-y-1 mb-6">
+                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Clases ilimitadas</div>
+                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> 3 meses de acceso</div>
+                        <div class="check-item blue-check"><i class="fas fa-check text-xs"></i> Ahorra más</div>
+                    </div>
+                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20el%20Plan%20Trimestral%20Full%20de%20Vibra" target="_blank" class="btn-blue w-full justify-center text-sm">Contratar Plan</a>
                 </div>
             </div>
 
-            <!-- Matrícula gratis banner -->
             <div class="max-w-xl mx-auto mb-16 fade-in">
-                <div
-                    class="rounded-lg border border-vb-orange/30 bg-vb-orange/5 p-4 text-center flex items-center justify-center gap-3">
-                    <i class="fas fa-trophy text-vb-orange text-xl"></i>
+                <div class="rounded-lg border border-vb-orange/30 bg-vb-orange/5 p-4 text-center flex items-center justify-center gap-3">
+                    <i class="fas fa-user-check text-vb-orange text-xl"></i>
                     <p class="text-sm text-gray-300">
-                        <strong class="text-vb-orange">¡MATRÍCULA GRATIS</strong> para los primeros 40 planes!
-                        · Valor clase diaria: <strong class="text-white">$5.000</strong>
+                        <strong class="text-vb-orange">Matrícula:</strong> <strong class="text-white">$10.000</strong> (Inversión única para tu ingreso a la comunidad Vibra)
                     </p>
                 </div>
             </div>
@@ -1455,71 +1570,34 @@
                 — ENTRENAMIENTO PERSONALIZADO —
             </h3>
 
-            <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-10">
-                <!-- PT Plan 1 -->
+            <div class="max-w-xl mx-auto mb-10">
                 <div class="pt-card fade-in">
                     <div class="flex items-center gap-3 mb-4">
-                        <div
-                            class="w-12 h-12 bg-vb-orange/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div class="w-12 h-12 bg-vb-orange/10 rounded-lg flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-user-plus text-vb-orange text-lg"></i>
                         </div>
                         <div>
-                            <h4 class="font-bebas text-2xl tracking-wide">Plan Básico PT</h4>
-                            <div class="price-amount" style="font-size:2.2rem;">$80.000</div>
-                        </div>
-                    </div>
-                    <p class="text-gray-400 text-xs mb-4">12 clases mensuales</p>
-                    <div class="space-y-1.5 mb-6">
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> 12 clases mensuales personalizadas
-                        </div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Evaluación de biompedancia</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Seguimiento de progreso</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Asesoría nutricional y suplementos
-                        </div>
-                    </div>
-                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20el%20plan%20PT%20básico%20de%20Vibra"
-                        target="_blank" class="btn-dark w-full justify-center text-sm">
-                        Consultar
-                    </a>
-                </div>
-
-                <!-- PT Plan 2 -->
-                <div class="pt-card fade-in" style="border-color: rgba(255, 255, 255,0.35); transition-delay:0.1s;">
-                    <div class="plan-badge">PREMIUM</div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div
-                            class="w-12 h-12 bg-vb-orange/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-star text-vb-orange text-lg"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bebas text-2xl tracking-wide">Plan Premium PT</h4>
+                            <h4 class="font-bebas text-2xl tracking-wide">Entrenamiento Personalizado</h4>
                             <div class="price-amount" style="font-size:2.2rem;">$100.000</div>
                         </div>
                     </div>
-                    <p class="text-gray-400 text-xs mb-4">20 clases mensuales</p>
+                    <p class="text-gray-400 text-xs mb-4">12 clases · Plan 100% personalizado</p>
                     <div class="space-y-1.5 mb-6">
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> 20 clases mensuales personalizadas
-                        </div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Evaluación de biompedancia</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Seguimiento de progreso</div>
-                        <div class="check-item"><i class="fas fa-check text-xs"></i> Asesoría nutricional y suplementos
-                        </div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> 12 clases personalizadas</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Evaluación de objetivos y nivel</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Seguimiento y asesoría constante</div>
+                        <div class="check-item"><i class="fas fa-check text-xs"></i> Enfoque 100% a tu proceso</div>
                     </div>
-                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20el%20plan%20PT%20premium%20de%20Vibra"
-                        target="_blank" class="btn-orange w-full justify-center text-sm">
-                        Consultar
-                    </a>
+                    <a href="https://wa.me/56935100120?text=Hola,%20vengo%20desde%20la%20página%20web,%20quiero%20consultar%20por%20el%20Entrenamiento%20Personalizado%20de%20Vibra" target="_blank" class="btn-orange w-full justify-center text-sm">Consultar</a>
                 </div>
             </div>
 
-            <!-- 1ª clase gratis badge -->
             <div class="text-center fade-in">
-                <div
-                    class="inline-flex items-center gap-3 bg-vb-dark-3 border border-vb-orange/20 rounded-xl px-6 py-4">
+                <div class="inline-flex items-center gap-3 bg-vb-dark-3 border border-vb-orange/20 rounded-xl px-6 py-4">
                     <i class="fas fa-gift text-vb-orange text-2xl"></i>
                     <div class="text-left">
                         <p class="font-bcond font-bold text-lg tracking-wide text-white">1ª CLASE GRATIS</p>
-                        <p class="text-gray-400 text-xs">Aplica para entrenamiento personalizado · Sin compromiso</p>
+                        <p class="text-gray-400 text-xs">Incluye asesoría inicial sin compromiso</p>
                     </div>
                 </div>
             </div>
@@ -1896,9 +1974,7 @@
     </footer>
 
     <!-- Floating Book Class Button -->
-    <a href="https://agendapro.com/site/cl/vibraathleticcenter/503435" target="_blank" rel="noopener" class="fixed bottom-6 left-6 z-50 bg-vb-orange text-black font-bcond font-bold uppercase tracking-widest py-4 px-6 rounded-full shadow-[0_0_25px_rgba(255,255,255,0.35)] hover:scale-110 transition-transform duration-300 flex items-center gap-3 border-2 border-transparent hover:border-white/20">
-        <i class="far fa-calendar-check text-xl"></i> <span>Reservar Clase</span>
-    </a>
+    
 
     <!-- LightGallery JS -->
     <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js"></script>
